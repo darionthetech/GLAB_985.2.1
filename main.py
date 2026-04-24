@@ -31,3 +31,36 @@ print(tools)
 # figure out how many items are in my backpack/tools and save to a variable
 numOfItems = len(tools)
 print(f'Tool Length: {numOfItems}')
+
+# Pass by reference
+og_list = [1, 2, 3]
+
+# this is not creating a copy
+new_reference = og_list
+
+new_reference.append(4) # both lists changed after doing this
+
+print('Ref list: ', new_reference)
+print('OG List: ', og_list)
+
+# Deep copy - for when you want to manipulate data without changing source
+new_deep_copy = og_list.copy()
+
+new_deep_copy.append(13)
+print('OG List: ', og_list)
+print('Deep Copy: ', new_deep_copy)
+
+# Part 3 Lists and Functions
+recent_first = [1989, 1991, 1997, 2000]
+recent_last = [2022, 2018, 2016, 2011]
+
+def reorder_years(recentFirst, recentLast):
+    recentLast.reverse()
+
+    recentFirst.extend(recentLast)
+
+    return recentFirst
+
+reorder_years(recent_first, recent_last)
+
+print(recent_first)
